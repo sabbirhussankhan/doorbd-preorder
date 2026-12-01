@@ -47,12 +47,7 @@ function doPost(e) {
         }
       }
     }
-    if (!row) {
-      var blank = [];
-      for (var b = 0; b < headers.length; b++) blank.push('');
-      sheet.appendRow(blank);
-      row = sheet.getLastRow();
-    }
+    if (!row) { row = Math.max(sheet.getLastRow(), 1) + 1; }
 
     if (!receiptUrl) receiptUrl = sheet.getRange(row, 10).getValue() || '';
 
