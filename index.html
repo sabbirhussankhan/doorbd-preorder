@@ -158,8 +158,18 @@
     </div>
 
     <div class="pay-details" id="walletDetails">
-      <b>📱 Mobile Wallet (bKash/Nagad)</b><br>
-      Order টা submit করুন — আমাদের team আপনার phone number এ যোগাযোগ করে wallet payment এর details জানিয়ে দেবে।
+      <b>📱 Mobile Wallet Payment</b><br>
+      Please <b>"Send Money"</b> to the number below and enter your Last Number:<br>
+      <div style="font-size:20px;font-weight:800;color:var(--pink-dark);margin:8px 0">01712516713</div>
+      bKash / Nagad / Upay / Rocket : <b>01712516713</b> [ Personal ]
+      <label class="f">Last Number <span class="req">*</span>
+        <input type="text" id="walletLast" name="wallet_last_number" inputmode="numeric"
+               placeholder="যে নাম্বার থেকে টাকা পাঠিয়েছেন তার শেষ নাম্বার (Last Number)">
+      </label>
+      <label class="f" style="font-weight:500">Transaction Screenshot (optional)
+        <input type="file" id="walletShot" name="wallet_screenshot" accept="image/*,.pdf">
+      </label>
+      <p class="note">Maximum 1 file, 10 MB.</p>
     </div>
 
     <button type="submit" class="submit" id="submitBtn">✅ Pre-Order Confirm করুন</button>
@@ -212,16 +222,20 @@
   var bank = document.getElementById('bankDetails');
   var wallet = document.getElementById('walletDetails');
   var receipt = document.getElementById('receipt');
+  var walletLast = document.getElementById('walletLast');
+  var walletShot = document.getElementById('walletShot');
+  function applyPaymentUI(r){
+    document.querySelectorAll('.radio-box').forEach(function(b){ b.classList.remove('selected'); });
+    r.closest('.radio-box').classList.add('selected');
+    var isBank = r.value.indexOf('Bank') === 0;
+    bank.classList.toggle('show', isBank);
+    wallet.classList.toggle('show', !isBank);
+    receipt.required = isBank;
+    walletLast.required = !isBank;
+  }
   document.querySelectorAll('input[name=payment_method]').forEach(function(r){
-    r.addEventListener('change', function(){
-      document.querySelectorAll('.radio-box').forEach(function(b){ b.classList.remove('selected'); });
-      r.closest('.radio-box').classList.add('selected');
-      var isBank = r.value.indexOf('Bank') === 0;
-      bank.classList.toggle('show', isBank);
-      wallet.classList.toggle('show', !isBank);
-      receipt.required = isBank;
-      scheduleSave();
-    });
+    r.addEventListener('change', function(){ applyPaymentUI(r); scheduleSave(); });
+    if(r.checked) applyPaymentUI(r); // initialise if the browser restored a selection
   });
 
   function collect(status){
@@ -238,6 +252,7 @@
       address: form.address.value || '',
       products: prods.join(', '),
       payment_method: pm ? pm.value : '',
+      wallet_last_number: form.wallet_last_number.value || '',
       page_url: location.href
     };
   }
@@ -270,7 +285,7 @@
       })
       .catch(function(){ saving = false; });
   }
-  ['full_name','phone','email','address','product_other'].forEach(function(n){
+  ['full_name','phone','email','address','product_other','wallet_last_number'].forEach(function(n){
     if(form[n]) form[n].addEventListener('input', scheduleSave);
   });
   // Also save when the visitor leaves the page mid-form
@@ -302,9 +317,10 @@
         alert('দুঃখিত, আবার চেষ্টা করুন অথবা আমাদের Facebook Page এ inbox করুন।');
       });
     };
-    // Attach the bank receipt (if chosen) as base64, then send
-    if(receipt.files && receipt.files[0]){
-      var f = receipt.files[0];
+    // Attach the payment proof (bank receipt OR wallet transaction screenshot) as base64, then send
+    var proofInput = (receipt.files && receipt.files[0]) ? receipt : walletShot;
+    if(proofInput.files && proofInput.files[0]){
+      var f = proofInput.files[0];
       if(f.size > 3 * 1024 * 1024){
         submitBtn.disabled = false;
         submitBtn.textContent = '✅ Pre-Order Confirm করুন';

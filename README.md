@@ -35,9 +35,10 @@ not depend on the host — it always posts to the Apps Script endpoint.
 ## Notes / TODO from the source Google Form
 - The Google Form lists **no prices, delivery charge or deadline** — so the
   page shows none. Add prices here when the owner provides them.
-- The Mobile Wallet (bKash/Nagad) branch details of the Google Form could not
-  be read; the page currently tells customers the team will contact them on
-  their phone with wallet payment details. Replace with the real wallet
-  number/instructions when provided.
+- Mobile Wallet branch (read from the Google Form on 2026-12-01): customers
+  "Send Money" to **01712516713** [Personal] — one number for
+  bKash / Nagad / Upay / Rocket — then enter the **Last Number** (required;
+  the sender number's last digits, stored in the Sheet's "Last Number"
+  column) and may optionally upload a transaction screenshot.
 - Bank details shown are exactly as in the Google Form (numbers masked there).
 - Original Google Form (backup): https://forms.gle/9JpLzQBoSpLTt6vN7

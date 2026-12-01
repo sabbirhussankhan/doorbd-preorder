@@ -16,7 +16,12 @@ function doPost(e) {
     if (!sheet) {
       sheet = ss.insertSheet('Leads');
       sheet.appendRow(['Time', 'Lead ID', 'Status', 'Full Name', 'Phone', 'Email',
-                       'Products', 'Address', 'Payment Method', 'Receipt URL', 'Page URL']);
+                       'Products', 'Address', 'Payment Method', 'Receipt URL', 'Page URL',
+                       'Last Number']);
+    }
+    // Add the Last Number header to sheets created before this column existed
+    if (sheet.getRange(1, 12).getValue() !== 'Last Number') {
+      sheet.getRange(1, 12).setValue('Last Number');
     }
 
     var receiptUrl = '';
@@ -40,7 +45,7 @@ function doPost(e) {
       }
     }
     if (!row) {
-      sheet.appendRow(['', '', '', '', '', '', '', '', '', '', '']);
+      sheet.appendRow(['', '', '', '', '', '', '', '', '', '', '', '']);
       row = sheet.getLastRow();
     }
     // Keep an earlier receipt link if this save has no new receipt
@@ -59,7 +64,8 @@ function doPost(e) {
       data.address || '',
       data.payment_method || '',
       receiptUrl,
-      data.page_url || ''
+      data.page_url || '',
+      data.wallet_last_number || ''
     ]];
     sheet.getRange(row, 1, 1, values[0].length).setValues(values);
 
@@ -67,6 +73,11 @@ function doPost(e) {
     var phoneCell = sheet.getRange(row, 5);
     phoneCell.setNumberFormat('@');
     phoneCell.setValue(data.phone || '');
+
+    // Last Number also as text (it can start with 0)
+    var lastCell = sheet.getRange(row, 12);
+    lastCell.setNumberFormat('@');
+    lastCell.setValue(data.wallet_last_number || '');
 
     return ContentService
       .createTextOutput(JSON.stringify({ ok: true }))
