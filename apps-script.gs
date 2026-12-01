@@ -1,10 +1,12 @@
 /**
  * DOOR BD Skincare — Pre-Order Lead Backend
  * Paste this into the Apps Script editor of the "DoorBD Pre-Order Leads" Google Sheet
- * (Extensions → Apps Script), then Deploy → Web app:
- *   Execute as: Me | Who has access: Anyone
- * Every save from the landing page (Partial auto-save + Complete submit)
- * becomes one row in the "Leads" tab.
+ * (Extensions → Apps Script), then Deploy → Manage deployments → Edit →
+ * Version: New version → Deploy (the Web app URL stays the same).
+ *
+ * One row per visitor: Partial auto-saves UPDATE the same row (matched by
+ * Lead ID); the final submit updates that row's Status to Complete.
+ * Phone numbers are written as text so the leading 0 is kept.
  */
 function doPost(e) {
   try {
@@ -29,19 +31,42 @@ function doPost(e) {
       receiptUrl = file.getUrl();
     }
 
-    sheet.appendRow([
+    // Find this visitor's existing row by Lead ID (column B)
+    var row = 0;
+    if (data.lead_id) {
+      var ids = sheet.getRange(2, 2, Math.max(sheet.getLastRow() - 1, 1), 1).getValues();
+      for (var i = 0; i < ids.length; i++) {
+        if (ids[i][0] === data.lead_id) { row = i + 2; break; }
+      }
+    }
+    if (!row) {
+      sheet.appendRow(['', '', '', '', '', '', '', '', '', '', '']);
+      row = sheet.getLastRow();
+    }
+    // Keep an earlier receipt link if this save has no new receipt
+    if (!receiptUrl && row) {
+      receiptUrl = sheet.getRange(row, 10).getValue() || '';
+    }
+
+    var values = [[
       new Date(),
       data.lead_id || '',
       data.status || '',
       data.full_name || '',
-      data.phone || '',
+      '', // phone written separately as text below
       data.email || '',
       data.products || '',
       data.address || '',
       data.payment_method || '',
       receiptUrl,
       data.page_url || ''
-    ]);
+    ]];
+    sheet.getRange(row, 1, 1, values[0].length).setValues(values);
+
+    // Phone as plain text, so 0199... keeps its leading zero
+    var phoneCell = sheet.getRange(row, 5);
+    phoneCell.setNumberFormat('@');
+    phoneCell.setValue(data.phone || '');
 
     return ContentService
       .createTextOutput(JSON.stringify({ ok: true }))
