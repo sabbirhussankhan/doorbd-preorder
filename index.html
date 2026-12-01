@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Order | DOOR BD Skincare and Cosmetics</title>
+<meta name="description" content="Pre-order authentic skincare & hair care products from DOOR BD Skincare and Cosmetics — delivered to your doorstep anywhere in Bangladesh.">
+<meta property="og:title" content="Pre-Order | DOOR BD Skincare and Cosmetics">
+<meta property="og:description" content="Secure your pre-order: Rouran Anti Hair Loss Shampoo & Natural Seven Shampoo Bar Soap.">
+<meta property="og:site_name" content="DOOR BD Skincare and Cosmetics">
+<style>
+  :root{
+    --pink:#e75480; --pink-dark:#c73e68; --pink-soft:#fff0f5; --pink-mid:#ffd6e4;
+    --gold:#c9a227; --ink:#2b2230; --muted:#6f6472; --card:#ffffff; --line:#f3dbe4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--pink-soft);color:var(--ink);line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
+  header.hero{
+    background:linear-gradient(135deg,#3a2340 0%,#7a2d4e 55%,var(--pink) 100%);
+    color:#fff;text-align:center;padding:44px 20px 38px;border-radius:0 0 28px 28px;
+  }
+  .logo{font-size:15px;letter-spacing:3px;color:var(--pink-mid);text-transform:uppercase}
+  .brand{font-size:34px;font-weight:800;margin:6px 0 2px}
+  .brand span{color:#ffb9cf}
+  .tagline{font-size:15px;opacity:.92}
+  .badge{display:inline-block;margin-top:16px;background:var(--gold);color:#241a00;font-weight:700;
+    padding:6px 16px;border-radius:999px;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px;margin-top:22px;
+    box-shadow:0 6px 22px rgba(199,62,104,.08)}
+  h2{font-size:21px;margin-bottom:6px;color:var(--pink-dark)}
+  .sub{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+  .products{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.products{grid-template-columns:1fr}}
+  .product{border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.15s;background:#fff}
+  .product:hover{border-color:var(--pink-mid)}
+  .product.selected{border-color:var(--pink);background:var(--pink-soft)}
+  .product .emoji{font-size:34px}
+  .product h3{font-size:16.5px;margin:8px 0 4px}
+  .product p{font-size:13.5px;color:var(--muted)}
+  .product input{margin-top:10px;width:18px;height:18px;accent-color:var(--pink)}
+  label.f{display:block;font-weight:600;font-size:14.5px;margin:16px 0 6px}
+  label.f .req{color:var(--pink)}
+  input[type=text],input[type=tel],input[type=email],textarea{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15.5px;font-family:inherit;background:#fff}
+  input:focus,textarea:focus{outline:none;border-color:var(--pink)}
+  textarea{min-height:74px;resize:vertical}
+  .radio-row{display:flex;gap:12px;flex-wrap:wrap}
+  .radio-box{flex:1;min-width:200px;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px}
+  .radio-box.selected{border-color:var(--pink);background:var(--pink-soft)}
+  .radio-box input{accent-color:var(--pink);margin-right:8px}
+  .pay-details{display:none;margin-top:14px;background:#fff8ec;border:1.5px dashed var(--gold);border-radius:12px;padding:16px;font-size:14.5px}
+  .pay-details.show{display:block}
+  .pay-details b{color:#7a5b00}
+  .note{font-size:13px;color:var(--muted);margin-top:8px}
+  .autosave{font-size:13px;color:#8a7f8d;text-align:center;margin-top:14px}
+  .autosave b{color:var(--pink-dark)}
+  #saveState{font-size:12.5px;color:#4c9a52;text-align:center;min-height:18px;margin-top:4px}
+  button.submit{width:100%;margin-top:20px;background:var(--pink);color:#fff;border:none;font-size:18px;font-weight:700;
+    padding:15px;border-radius:12px;cursor:pointer;transition:.15s}
+  button.submit:hover{background:var(--pink-dark)}
+  button.submit:disabled{opacity:.6;cursor:wait}
+  .trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .trust div{flex:1;min-width:150px;text-align:center;background:var(--pink-soft);border-radius:12px;padding:12px;font-size:13.5px}
+  .trust b{display:block;font-size:16px;color:var(--pink-dark)}
+  #success{display:none;text-align:center;padding:34px 22px}
+  #success .big{font-size:44px}
+  #success h2{color:#2e7d32}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+  footer a{color:var(--pink-dark)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="logo">Door Beauty Destination</div>
+  <div class="brand">DOOR <span>BD</span></div>
+  <div class="tagline">Skincare and Cosmetics — authentic products, delivered to your doorstep 🚪💖</div>
+  <div class="badge">✨ PRE-ORDER OPEN ✨</div>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>🛍️ Pre-Order Products</h2>
+    <p class="sub">যে product টা নিতে চান select করুন — একাধিকও নেওয়া যাবে। Pre-order confirm করতে নিচের form টা fill করুন।</p>
+    <div class="trust">
+      <div><b>100% Recommend</b>12 customer reviews</div>
+      <div><b>Authentic</b>Original products</div>
+      <div><b>Fast Delivery</b>সারা বাংলাদেশে</div>
+    </div>
+  </div>
+
+  <!-- Netlify form: partial (auto-saved) + complete submissions both land here -->
+  <form class="card" id="preorderForm" name="preorder-leads" method="POST" data-netlify="true"
+        netlify-honeypot="bot-field" enctype="multipart/form-data">
+    <input type="hidden" name="form-name" value="preorder-leads">
+    <input type="hidden" name="lead_id" id="leadId" value="">
+    <input type="hidden" name="status" id="leadStatus" value="Partial">
+    <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
+
+    <h2>📝 Pre-Order Form</h2>
+    <p class="sub">Please fill out the details below to secure your pre-order.</p>
+
+    <label class="f">যে product টা pre-order করবেন <span class="req">*</span></label>
+    <div class="products">
+      <label class="product" data-product>
+        <div class="emoji">🧴</div>
+        <h3>Rouran Anti Hair Loss Shampoo</h3>
+        <p>Say goodbye to hair fall! চুল পড়া কমাতে সাহায্য করে।</p>
+        <input type="checkbox" name="product[]" value="Rouran Anti Hair Loss Shampoo">
+      </label>
+      <label class="product" data-product>
+        <div class="emoji">🧼</div>
+        <h3>Natural Seven Shampoo Bar Soap</h3>
+        <p>Premium quality — trusted choice. Natural shampoo bar.</p>
+        <input type="checkbox" name="product[]" value="Natural Seven Shampoo Bar Soap">
+      </label>
+    </div>
+    <label class="f" style="font-weight:500">অন্য কোনো product চাইলে নাম লিখুন
+      <input type="text" name="product_other" placeholder="Other product name">
+    </label>
+
+    <label class="f">Full Name <span class="req">*</span>
+      <input type="text" name="full_name" required placeholder="আপনার নাম">
+    </label>
+
+    <label class="f">Phone Number <span class="req">*</span>
+      <input type="tel" name="phone" required placeholder="01XXXXXXXXX">
+    </label>
+
+    <label class="f">Email Address
+      <input type="email" name="email" placeholder="example@mail.com (optional)">
+    </label>
+
+    <label class="f">Shipping Address <span class="req">*</span>
+      <textarea name="address" required placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea>
+    </label>
+
+    <label class="f">Which payment method would you prefer? <span class="req">*</span></label>
+    <div class="radio-row">
+      <label class="radio-box"><input type="radio" name="payment_method" value="Mobile Wallet (bKash/Nagad)" required> Mobile Wallet (bKash/Nagad)</label>
+      <label class="radio-box"><input type="radio" name="payment_method" value="Bank Transfer"> Bank Transfer</label>
+    </div>
+    <p class="note">Note: Cash on Delivery is not available for pre-order items.</p>
+
+    <div class="pay-details" id="bankDetails">
+      <b>🏦 Bank Transfer Details</b><br>
+      To complete your pre-order, please transfer the payment to the following bank account and upload a screenshot of the transfer receipt.<br><br>
+      Bank: <b>BRAC Bank PLC</b><br>
+      Account Name: <b>Mr. Arafat Zaman Rishad</b><br>
+      Account Number: <b>1******4</b><br>
+      Branch: <b>Mirpur-1 Branch, Dhaka</b><br>
+      Routing Number: <b>0***0***1</b>
+      <label class="f">Upload Bank Receipt <span class="req">*</span>
+        <input type="file" id="receipt" name="receipt" accept="image/*,.pdf">
+      </label>
+      <p class="note">Maximum 1 file, 10 MB.</p>
+    </div>
+
+    <div class="pay-details" id="walletDetails">
+      <b>📱 Mobile Wallet (bKash/Nagad)</b><br>
+      Order টা submit করুন — আমাদের team আপনার phone number এ যোগাযোগ করে wallet payment এর details জানিয়ে দেবে।
+    </div>
+
+    <button type="submit" class="submit" id="submitBtn">✅ Pre-Order Confirm করুন</button>
+    <p class="autosave">💾 আপনি form টা fill করা শুরু করলেই আপনার তথ্য <b>auto-save</b> হয়ে যাবে — মাঝপথে চলে গেলেও আমরা আপনার pre-order interest টা পেয়ে যাবো এবং যোগাযোগ করতে পারবো।</p>
+    <p id="saveState"></p>
+  </form>
+
+  <div class="card" id="success">
+    <div class="big">🎉</div>
+    <h2>Pre-Order Received!</h2>
+    <p>ধন্যবাদ! আপনার pre-order টা আমরা পেয়ে গেছি। আমাদের team শীঘ্রই আপনার phone এ যোগাযোগ করে confirm করবে।</p>
+    <p style="margin-top:10px">যেকোনো প্রয়োজনে আমাদের Facebook Page এ inbox করুন।</p>
+  </div>
+
+  <footer>
+    DOOR BD Skincare and Cosmetics ·
+    <a href="https://www.facebook.com/doorbdskincare" target="_blank" rel="noopener">Facebook Page</a> ·
+    <a href="https://forms.gle/9JpLzQBoSpLTt6vN7" target="_blank" rel="noopener">Google Form</a><br>
+    Email: doorbdskincare@gmail.com
+  </footer>
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('preorderForm');
+  var statusEl = document.getElementById('leadStatus');
+  var saveState = document.getElementById('saveState');
+  var submitBtn = document.getElementById('submitBtn');
+
+  // Unique ID per visitor session, so partial + complete saves can be matched
+  var leadId = sessionStorage.getItem('dbd_lead_id');
+  if(!leadId){
+    leadId = 'DBD-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,7).toUpperCase();
+    sessionStorage.setItem('dbd_lead_id', leadId);
+  }
+  document.getElementById('leadId').value = leadId;
+
+  // Product card highlight
+  document.querySelectorAll('[data-product]').forEach(function(card){
+    var box = card.querySelector('input[type=checkbox]');
+    box.addEventListener('change', function(){
+      card.classList.toggle('selected', box.checked);
+      scheduleSave();
+    });
+  });
+
+  // Payment method toggle
+  var bank = document.getElementById('bankDetails');
+  var wallet = document.getElementById('walletDetails');
+  var receipt = document.getElementById('receipt');
+  document.querySelectorAll('input[name=payment_method]').forEach(function(r){
+    r.addEventListener('change', function(){
+      document.querySelectorAll('.radio-box').forEach(function(b){ b.classList.remove('selected'); });
+      r.closest('.radio-box').classList.add('selected');
+      var isBank = r.value.indexOf('Bank') === 0;
+      bank.classList.toggle('show', isBank);
+      wallet.classList.toggle('show', !isBank);
+      receipt.required = isBank;
+      scheduleSave();
+    });
+  });
+
+  function collect(status){
+    var fd = new FormData();
+    fd.append('form-name','preorder-leads');
+    fd.append('lead_id', leadId);
+    fd.append('status', status);
+    fd.append('full_name', form.full_name.value || '');
+    fd.append('phone', form.phone.value || '');
+    fd.append('email', form.email.value || '');
+    fd.append('address', form.address.value || '');
+    var prods = [];
+    form.querySelectorAll('input[name="product[]"]:checked').forEach(function(c){ prods.push(c.value); });
+    if(form.product_other.value) prods.push('Other: ' + form.product_other.value);
+    fd.append('products', prods.join(', '));
+    var pm = form.querySelector('input[name=payment_method]:checked');
+    fd.append('payment_method', pm ? pm.value : '');
+    return fd;
+  }
+
+  // ---- Partial lead capture: auto-save while typing (no submit needed) ----
+  var timer = null, saving = false, savedOnce = false;
+  function scheduleSave(){
+    clearTimeout(timer);
+    timer = setTimeout(savePartial, 1500);
+  }
+  function savePartial(){
+    var name = form.full_name.value.trim();
+    var phone = form.phone.value.trim();
+    if(name.length < 3 && phone.length < 5) return; // nothing useful yet
+    if(saving) return;
+    saving = true;
+    fetch('/', { method:'POST', body: collect('Partial') })
+      .then(function(){
+        saving = false; savedOnce = true;
+        saveState.textContent = '✔ আপনার তথ্য auto-save হয়েছে';
+      })
+      .catch(function(){ saving = false; });
+  }
+  ['full_name','phone','email','address','product_other'].forEach(function(n){
+    if(form[n]) form[n].addEventListener('input', scheduleSave);
+  });
+  // Also save when the visitor leaves the page mid-form
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'hidden' && !savedOnce) savePartial();
+    else if(document.visibilityState === 'hidden') savePartial();
+  });
+
+  // ---- Final submit ----
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var prodsChecked = form.querySelectorAll('input[name="product[]"]:checked').length;
+    if(prodsChecked === 0 && !form.product_other.value.trim()){
+      alert('অন্তত একটা product select করুন'); return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = '⏳ Sending...';
+    var fd = collect('Complete');
+    if(receipt.files && receipt.files[0]) fd.append('receipt', receipt.files[0]);
+    fetch('/', { method:'POST', body: fd })
+      .then(function(){
+        form.style.display = 'none';
+        var s = document.getElementById('success');
+        s.style.display = 'block';
+        s.scrollIntoView({behavior:'smooth'});
+      })
+      .catch(function(){
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✅ Pre-Order Confirm করুন';
+        alert('দুঃখিত, আবার চেষ্টা করুন অথবা আমাদের Facebook Page এ inbox করুন।');
+      });
+  });
+})();
+</script>
+</body>
+</html>
