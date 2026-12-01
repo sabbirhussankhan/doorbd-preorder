@@ -8,198 +8,832 @@
 <meta property="og:title" content="Pre-Order | DOOR BD Skincare and Cosmetics">
 <meta property="og:description" content="Secure your pre-order: Rouran Anti Hair Loss Shampoo & Natural Seven Shampoo Bar Soap.">
 <meta property="og:site_name" content="DOOR BD Skincare and Cosmetics">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --pink:#e75480; --pink-dark:#c73e68; --pink-soft:#fff0f5; --pink-mid:#ffd6e4;
-    --gold:#c9a227; --ink:#2b2230; --muted:#6f6472; --card:#ffffff; --line:#f3dbe4;
+  :root {
+    --bg: #fdf8f6;
+    --surface: #ffffff;
+    --surface-tint: #fff5f8;
+    --ink: #241920;
+    --ink-soft: #564750;
+    --muted: #7a6b74;
+    --rose: #b83b64;
+    --rose-dark: #932a4d;
+    --rose-soft: #fbeaf0;
+    --rose-line: #edd4de;
+    --gold-soft: #fdf6e7;
+    --gold-line: #ead7ad;
+    --line: #eadfe2;
+    --success: #246b3b;
+    --success-soft: #eef8f1;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 12px 32px rgba(82, 29, 50, 0.08);
   }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--pink-soft);color:var(--ink);line-height:1.55}
-  .wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
-  header.hero{
-    background:linear-gradient(135deg,#3a2340 0%,#7a2d4e 55%,var(--pink) 100%);
-    color:#fff;text-align:center;padding:44px 20px 38px;border-radius:0 0 28px 28px;
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  .logo{font-size:15px;letter-spacing:3px;color:var(--pink-mid);text-transform:uppercase}
-  .brand{font-size:34px;font-weight:800;margin:6px 0 2px}
-  .brand span{color:#ffb9cf}
-  .tagline{font-size:15px;opacity:.92}
-  .badge{display:inline-block;margin-top:16px;background:var(--gold);color:#241a00;font-weight:700;
-    padding:6px 16px;border-radius:999px;font-size:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px;margin-top:22px;
-    box-shadow:0 6px 22px rgba(199,62,104,.08)}
-  h2{font-size:21px;margin-bottom:6px;color:var(--pink-dark)}
-  .sub{color:var(--muted);font-size:14.5px;margin-bottom:16px}
-  .products{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  @media(max-width:560px){.products{grid-template-columns:1fr}}
-  .product{border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.15s;background:#fff}
-  .product:hover{border-color:var(--pink-mid)}
-  .product.selected{border-color:var(--pink);background:var(--pink-soft)}
-  .product .emoji{font-size:34px}
-  .product h3{font-size:16.5px;margin:8px 0 4px}
-  .product p{font-size:13.5px;color:var(--muted)}
-  .product input{margin-top:10px;width:18px;height:18px;accent-color:var(--pink)}
-  label.f{display:block;font-weight:600;font-size:14.5px;margin:16px 0 6px}
-  label.f .req{color:var(--pink)}
-  input[type=text],input[type=tel],input[type=email],textarea{
-    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15.5px;font-family:inherit;background:#fff}
-  input:focus,textarea:focus{outline:none;border-color:var(--pink)}
-  textarea{min-height:74px;resize:vertical}
-  .radio-row{display:flex;gap:12px;flex-wrap:wrap}
-  .radio-box{flex:1;min-width:200px;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px}
-  .radio-box.selected{border-color:var(--pink);background:var(--pink-soft)}
-  .radio-box input{accent-color:var(--pink);margin-right:8px}
-  .pay-details{display:none;margin-top:14px;background:#fff8ec;border:1.5px dashed var(--gold);border-radius:12px;padding:16px;font-size:14.5px}
-  .pay-details.show{display:block}
-  .pay-details b{color:#7a5b00}
-  .note{font-size:13px;color:var(--muted);margin-top:8px}
-  .autosave{font-size:13px;color:#8a7f8d;text-align:center;margin-top:14px}
-  .autosave b{color:var(--pink-dark)}
-  #saveState{font-size:12.5px;color:#4c9a52;text-align:center;min-height:18px;margin-top:4px}
-  button.submit{width:100%;margin-top:20px;background:var(--pink);color:#fff;border:none;font-size:18px;font-weight:700;
-    padding:15px;border-radius:12px;cursor:pointer;transition:.15s}
-  button.submit:hover{background:var(--pink-dark)}
-  button.submit:disabled{opacity:.6;cursor:wait}
-  .trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .trust div{flex:1;min-width:150px;text-align:center;background:var(--pink-soft);border-radius:12px;padding:12px;font-size:13.5px}
-  .trust b{display:block;font-size:16px;color:var(--pink-dark)}
-  #success{display:none;text-align:center;padding:34px 22px}
-  #success .big{font-size:44px}
-  #success h2{color:#2e7d32}
-  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
-  footer a{color:var(--pink-dark)}
-  .hidden{display:none}
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(251, 234, 240, 0.7), transparent 38%),
+      radial-gradient(circle at 85% 20%, rgba(253, 246, 231, 0.75), transparent 36%),
+      var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* Entrance & Micro-Motion Keyframes */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); filter: blur(3px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+  @keyframes badgePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 194, 212, 0.35); }
+    50% { box-shadow: 0 0 0 6px rgba(255, 194, 212, 0); }
+  }
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.75); }
+    70% { transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes panelReveal {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes gradientFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+    50% { transform: translate(14px, -10px) scale(1.12); opacity: 0.7; }
+  }
+  @keyframes pillShine {
+    0% { transform: translateX(-120%); }
+    45%, 100% { transform: translateX(220%); }
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 14px 36px;
+  }
+
+  /* Compact Animated Luxury Header */
+  header.hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(125deg, #2a111f 0%, #5e1d38 38%, #a63259 70%, #3a1628 100%);
+    background-size: 220% 220%;
+    color: #fff;
+    padding: 16px 14px 15px;
+    text-align: center;
+    border-radius: 0 0 22px 22px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 28px rgba(64, 19, 39, 0.2);
+    animation: fadeDown 420ms cubic-bezier(0.22, 1, 0.36, 1) both, gradientFlow 9s ease infinite;
+  }
+  header.hero::before,
+  header.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(22px);
+  }
+  header.hero::before {
+    width: 140px;
+    height: 140px;
+    top: -55px;
+    left: -25px;
+    background: radial-gradient(circle, rgba(255, 194, 212, 0.38), transparent 70%);
+    animation: orbFloat 6s ease-in-out infinite;
+  }
+  header.hero::after {
+    width: 160px;
+    height: 160px;
+    bottom: -65px;
+    right: -30px;
+    background: radial-gradient(circle, rgba(255, 215, 130, 0.32), transparent 70%);
+    animation: orbFloat 7.5s ease-in-out infinite reverse;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .brand {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(26px, 5.5vw, 34px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    color: #fff;
+  }
+  .brand span {
+    background: linear-gradient(90deg, #ffd6e3, #ffe4a3, #ffd6e3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .badge {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 224, 234, 0.35);
+    color: #fff2f6;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .badge::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    animation: pillShine 3.6s ease-in-out infinite;
+  }
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffd180;
+    animation: badgePulse 2.2s ease-in-out infinite;
+  }
+  .subtitle {
+    font-size: 12.5px;
+    color: #f6dce5;
+    margin-top: 2px;
+  }
+  .trust-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 8px 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 11px;
+    font-weight: 500;
+    color: #fbe8ef;
+    white-space: nowrap;
+  }
+  .trust-strip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .trust-strip i {
+    font-style: normal;
+    color: #ffd98e;
+    font-weight: 700;
+  }
+  .trust-sep {
+    color: rgba(255, 255, 255, 0.35);
+  }
+  @media (max-width: 370px) {
+    .trust-strip { font-size: 10px; gap: 5px; }
+  }
+
+  /* Main Form Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    animation: fadeUp 500ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+  }
+  @media (max-width: 520px) {
+    .card { padding: 16px 14px; }
+  }
+
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 10px;
+  }
+  .step-head:first-of-type { margin-top: 0; }
+  .step-num {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: var(--rose-soft);
+    color: var(--rose-dark);
+    font-size: 12px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .step-head h2 {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Product Selection with Real Photos */
+  .products {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 540px) {
+    .products { grid-template-columns: 1fr; }
+  }
+  .product {
+    position: relative;
+    border: 1.5px solid #efe4e7;
+    border-radius: 16px;
+    padding: 8px;
+    cursor: pointer;
+    background: #fdfaf9;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition-property: transform, border-color, background-color, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .product:hover {
+    border-color: #d9a0b3;
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(184, 59, 100, 0.09);
+  }
+  .product:active {
+    transform: scale(0.985);
+  }
+  .product.selected {
+    border-color: var(--rose);
+    background: var(--surface-tint);
+    box-shadow: 0 0 0 3px rgba(184, 59, 100, 0.12);
+  }
+
+  .product-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #f5ece9;
+  }
+  .product-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .product:hover .product-media img {
+    transform: scale(1.05);
+  }
+
+  .product-check {
+    flex-shrink: 0;
+    height: 26px;
+    padding: 0 11px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid #dfd0d5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: background-color 160ms, border-color 160ms, color 160ms;
+  }
+  .product-check::after {
+    content: "+ Select";
+  }
+  .product.selected .product-check {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: #fff;
+    animation: popIn 220ms ease-out;
+  }
+  .product.selected .product-check::after {
+    content: "✓ Selected";
+  }
+  .product input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .product-body {
+    padding: 2px 4px 4px;
+  }
+  .product-body-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .product h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .product p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.35;
+    margin-top: 3px;
+  }
+
+  /* Compact Form Fields */
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 500px) {
+    .field-row { grid-template-columns: 1fr; }
+  }
+  .field { margin-top: 10px; }
+  .field-row .field { margin-top: 0; }
+
+  label.f {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  label.f .req { color: var(--rose); }
+  label.f .opt { font-weight: 400; color: var(--muted); font-size: 11.5px; }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-size: 14.5px;
+    font-family: inherit;
+    color: var(--ink);
+    background: #fff;
+    transition-property: border-color, box-shadow;
+    transition-duration: 150ms;
+  }
+  input[type="file"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px dashed var(--gold-line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px rgba(184, 59, 100, 0.12);
+  }
+  textarea { min-height: 62px; resize: vertical; }
+
+  /* Payment Radios */
+  .radio-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 500px) {
+    .radio-row { grid-template-columns: 1fr; }
+  }
+  .radio-box {
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    min-height: 42px;
+    transition-property: border-color, background-color, box-shadow, transform;
+    transition-duration: 150ms;
+  }
+  .radio-box:hover { border-color: #d9a0b3; }
+  .radio-box:active { transform: scale(0.985); }
+  .radio-box.selected {
+    border-color: var(--rose);
+    background: var(--surface-tint);
+    box-shadow: 0 0 0 3px rgba(184, 59, 100, 0.1);
+  }
+  .radio-box input {
+    accent-color: var(--rose);
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+
+  .pay-details {
+    display: none;
+    margin-top: 10px;
+    background: var(--gold-soft);
+    border: 1.5px solid var(--gold-line);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+    font-size: 13px;
+  }
+  .pay-details.show {
+    display: block;
+    animation: panelReveal 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .pay-details h4 {
+    font-size: 14px;
+    color: #705008;
+    margin-bottom: 4px;
+  }
+
+  .wallet-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid var(--gold-line);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin: 6px 0 10px;
+  }
+  .wallet-num {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--rose-dark);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+  .wallet-meta { font-size: 11.5px; color: var(--muted); }
+  .copy-btn {
+    background: var(--rose-soft);
+    color: var(--rose-dark);
+    border: 1px solid var(--rose-line);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    min-height: 32px;
+    transition: background-color 140ms, transform 140ms;
+  }
+  .copy-btn:hover { background: #f6d8e3; }
+  .copy-btn:active { transform: scale(0.95); }
+
+  .bank-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 12px;
+    background: #fff;
+    border: 1px solid var(--gold-line);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    margin: 6px 0 10px;
+    font-size: 12.5px;
+  }
+  .bank-grid span { color: var(--muted); }
+  .bank-grid b { color: var(--ink); }
+
+  .note { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+  .form-error {
+    display: none;
+    margin-top: 12px;
+    background: #fef1f2;
+    border: 1px solid #f7c5cb;
+    color: #9e1c2b;
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .form-error.show {
+    display: block;
+    animation: panelReveal 180ms ease-out;
+  }
+
+  /* Submit Button with Premium Shine */
+  button.submit {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    color: #fff;
+    border: none;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 700;
+    padding: 13px 18px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(184, 59, 100, 0.26);
+    transition-property: transform, box-shadow, filter;
+    transition-duration: 180ms;
+  }
+  button.submit::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+    transition: left 480ms ease;
+  }
+  button.submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(147, 42, 77, 0.32);
+  }
+  button.submit:hover::after { left: 130%; }
+  button.submit:active { transform: scale(0.985); }
+  button.submit:disabled { opacity: 0.65; cursor: wait; }
+
+  /* Success State */
+  #success {
+    display: none;
+    text-align: center;
+    padding: 30px 20px;
+  }
+  .success-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--success-soft);
+    color: var(--success);
+    display: grid;
+    place-items: center;
+    margin: 0 auto 12px;
+    font-size: 26px;
+    animation: popIn 320ms ease-out;
+  }
+  #success h2 { color: var(--success); font-size: 22px; margin-bottom: 6px; }
+  #success p { font-size: 14px; color: var(--ink-soft); }
+  .ref-pill {
+    display: inline-block;
+    margin: 12px 0 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .fb-btn {
+    display: inline-block;
+    background: var(--rose);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 9px 18px;
+    border-radius: 999px;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 18px;
+    line-height: 1.6;
+  }
+  footer a { color: var(--rose-dark); text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+
+  .hidden { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <div class="logo">Door Beauty Destination</div>
-  <div class="brand">DOOR <span>BD</span></div>
-  <div class="tagline">Skincare and Cosmetics — authentic products, delivered to your doorstep 🚪💖</div>
-  <div class="badge">✨ PRE-ORDER OPEN ✨</div>
-</header>
-
-<div class="wrap">
-
-  <div class="card">
-    <h2>🛍️ Pre-Order Products</h2>
-    <p class="sub">যে product টা নিতে চান select করুন — একাধিকও নেওয়া যাবে। Pre-order confirm করতে নিচের form টা fill করুন।</p>
-    <div class="trust">
-      <div><b>100% Recommend</b>12 customer reviews</div>
-      <div><b>Authentic</b>Original products</div>
-      <div><b>Fast Delivery</b>সারা বাংলাদেশে</div>
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="brand">DOOR <span>BD</span></div>
+      <div class="badge"><span class="badge-dot" aria-hidden="true"></span> Pre-Order Open</div>
+    </div>
+    <p class="subtitle">Skincare &amp; Cosmetics · Authentic Pre-Order</p>
+    <div class="trust-strip">
+      <span><i>✓</i> Authentic</span>
+      <span class="trust-sep">·</span>
+      <span><i>★</i> 100% Recommend</span>
+      <span class="trust-sep">·</span>
+      <span><i>✦</i> All Over BD</span>
     </div>
   </div>
+</header>
 
+<main class="wrap">
   <!-- Lead form: partial (auto-saved) + complete submissions both go to the Google Sheet backend -->
   <form class="card" id="preorderForm" name="preorder-leads">
     <input type="hidden" name="lead_id" id="leadId" value="">
     <input type="hidden" name="status" id="leadStatus" value="Partial">
     <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
 
-    <h2>📝 Pre-Order Form</h2>
-    <p class="sub">Please fill out the details below to secure your pre-order.</p>
-
-    <label class="f">যে product টা pre-order করবেন <span class="req">*</span></label>
+    <div class="step-head">
+      <span class="step-num">1</span>
+      <h2>Product সিলেক্ট করুন <span style="color:var(--rose)">*</span></h2>
+    </div>
     <div class="products">
       <label class="product" data-product>
-        <div class="emoji">🧴</div>
-        <h3>Rouran Anti Hair Loss Shampoo</h3>
-        <p>Say goodbye to hair fall! চুল পড়া কমাতে সাহায্য করে।</p>
+        <div class="product-media">
+          <img src="images/rouran-shampoo-styled.jpg" alt="Rouran Anti Hair Loss Shampoo" loading="eager">
+        </div>
         <input type="checkbox" name="product[]" value="Rouran Anti Hair Loss Shampoo">
+        <div class="product-body">
+          <div class="product-body-top">
+            <h3>Rouran Anti Hair Loss Shampoo</h3>
+            <span class="product-check" aria-hidden="true"></span>
+          </div>
+          <p>চুল পড়া কমাতে ও গোড়া মজবুত করতে সহায়ক।</p>
+        </div>
       </label>
       <label class="product" data-product>
-        <div class="emoji">🧼</div>
-        <h3>Natural Seven Shampoo Bar Soap</h3>
-        <p>Premium quality — trusted choice. Natural shampoo bar.</p>
+        <div class="product-media">
+          <img src="images/seven-shampoo-bar-styled.jpg" alt="Natural Seven Shampoo Bar Soap" loading="eager">
+        </div>
         <input type="checkbox" name="product[]" value="Natural Seven Shampoo Bar Soap">
+        <div class="product-body">
+          <div class="product-body-top">
+            <h3>Natural Seven Shampoo Bar Soap</h3>
+            <span class="product-check" aria-hidden="true"></span>
+          </div>
+          <p>প্রাকৃতিক উপাদানে তৈরি স্ক্যাল্প-ফ্রেন্ডলি শ্যাম্পু বার।</p>
+        </div>
       </label>
     </div>
-    <label class="f" style="font-weight:500">অন্য কোনো product চাইলে নাম লিখুন
-      <input type="text" name="product_other" placeholder="Other product name">
-    </label>
 
-    <label class="f">Full Name <span class="req">*</span>
-      <input type="text" name="full_name" required placeholder="আপনার নাম">
-    </label>
+    <div class="step-head">
+      <span class="step-num">2</span>
+      <h2>আপনার তথ্য ও ঠিকানা</h2>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label class="f" for="fullName">Full Name <span class="req">*</span></label>
+        <input type="text" id="fullName" name="full_name" required placeholder="আপনার নাম">
+      </div>
+      <div class="field">
+        <label class="f" for="phone">Phone Number <span class="req">*</span></label>
+        <input type="tel" id="phone" name="phone" required placeholder="01XXXXXXXXX">
+      </div>
+    </div>
 
-    <label class="f">Phone Number <span class="req">*</span>
-      <input type="tel" name="phone" required placeholder="01XXXXXXXXX">
-    </label>
+    <div class="field-row" style="margin-top:10px">
+      <div class="field">
+        <label class="f" for="email">Email <span class="opt">(optional)</span></label>
+        <input type="email" id="email" name="email" placeholder="example@mail.com">
+      </div>
+      <div class="field">
+        <label class="f" for="address">Shipping Address <span class="req">*</span></label>
+        <textarea id="address" name="address" required placeholder="বাসা, রোড, এলাকা, জেলা" style="min-height:42px"></textarea>
+      </div>
+    </div>
 
-    <label class="f">Email Address
-      <input type="email" name="email" placeholder="example@mail.com (optional)">
-    </label>
-
-    <label class="f">Shipping Address <span class="req">*</span>
-      <textarea name="address" required placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea>
-    </label>
-
-    <label class="f">Which payment method would you prefer? <span class="req">*</span></label>
+    <div class="step-head">
+      <span class="step-num">3</span>
+      <h2>Payment Method <span style="color:var(--rose)">*</span></h2>
+    </div>
     <div class="radio-row">
-      <label class="radio-box"><input type="radio" name="payment_method" value="Mobile Wallet (bKash/Nagad)" required> Mobile Wallet (bKash/Nagad)</label>
-      <label class="radio-box"><input type="radio" name="payment_method" value="Bank Transfer"> Bank Transfer</label>
+      <label class="radio-box">
+        <input type="radio" name="payment_method" value="Mobile Wallet (bKash/Nagad)" required>
+        <span>Mobile Wallet (bKash/Nagad)</span>
+      </label>
+      <label class="radio-box">
+        <input type="radio" name="payment_method" value="Bank Transfer">
+        <span>Bank Transfer</span>
+      </label>
     </div>
     <p class="note">Note: Cash on Delivery is not available for pre-order items.</p>
 
     <div class="pay-details" id="bankDetails">
-      <b>🏦 Bank Transfer Details</b><br>
-      To complete your pre-order, please transfer the payment to the following bank account and upload a screenshot of the transfer receipt.<br><br>
-      Bank: <b>BRAC Bank PLC</b><br>
-      Account Name: <b>Mr. Arafat Zaman Rishad</b><br>
-      Account Number: <b>1******4</b><br>
-      Branch: <b>Mirpur-1 Branch, Dhaka</b><br>
-      Routing Number: <b>0***0***1</b>
-      <label class="f">Upload Bank Receipt <span class="req">*</span>
-        <input type="file" id="receipt" name="receipt" accept="image/*,.pdf">
-      </label>
-      <p class="note">Maximum 1 file, 10 MB.</p>
+      <h4>🏦 Bank Transfer Details</h4>
+      <div class="wallet-box">
+        <div>
+          <div class="wallet-num">1078700580001</div>
+          <div class="wallet-meta">BRAC Bank PLC · SABBIR HUSSAN KHAN</div>
+        </div>
+        <button type="button" class="copy-btn" data-copy="1078700580001">Copy</button>
+      </div>
+      <div class="bank-grid">
+        <span>Bank Name:</span><b>BRAC Bank PLC</b>
+        <span>Account Name:</span><b>SABBIR HUSSAN KHAN</b>
+        <span>Branch Name:</span><b>NETROKONA SME/KRISHI BR</b>
+        <span>Routing Number:</span><b>060720746</b>
+        <span>SWIFT Code:</span><b>BRAKBDDH</b>
+      </div>
+      <label class="f" for="receipt">Upload Bank Receipt <span class="req">*</span></label>
+      <input type="file" id="receipt" name="receipt" accept="image/*,.pdf">
+      <p class="note">Maximum 1 file, 3 MB.</p>
     </div>
 
     <div class="pay-details" id="walletDetails">
-      <b>📱 Mobile Wallet Payment</b><br>
-      Please <b>"Send Money"</b> to the number below and enter your Last Number:<br>
-      <div style="font-size:20px;font-weight:800;color:var(--pink-dark);margin:8px 0">01712516713</div>
-      bKash / Nagad / Upay / Rocket : <b>01712516713</b> [ Personal ]
-      <label class="f">Last Number <span class="req">*</span>
-        <input type="text" id="walletLast" name="wallet_last_number" inputmode="numeric"
-               placeholder="যে নাম্বার থেকে টাকা পাঠিয়েছেন তার শেষ নাম্বার (Last Number)">
-      </label>
-      <label class="f" style="font-weight:500">Transaction Screenshot (optional)
-        <input type="file" id="walletShot" name="wallet_screenshot" accept="image/*,.pdf">
-      </label>
-      <p class="note">Maximum 1 file, 10 MB.</p>
+      <h4>📱 Mobile Wallet Payment</h4>
+      <div class="wallet-box">
+        <div>
+          <div class="wallet-num">01712516713</div>
+          <div class="wallet-meta">Send Money · bKash / Nagad / Upay / Rocket (Personal)</div>
+        </div>
+        <button type="button" class="copy-btn" data-copy="01712516713">Copy</button>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label class="f" for="walletLast">Last Number <span class="req">*</span></label>
+          <input type="text" id="walletLast" name="wallet_last_number" inputmode="numeric" placeholder="+8801XXXXXX">
+        </div>
+        <div class="field">
+          <label class="f" for="walletShot">Screenshot <span class="opt">(optional)</span></label>
+          <input type="file" id="walletShot" name="wallet_screenshot" accept="image/*,.pdf">
+        </div>
+      </div>
     </div>
 
+    <div class="form-error" id="formError" role="alert"></div>
+
     <button type="submit" class="submit" id="submitBtn">✅ Pre-Order Confirm করুন</button>
-    <p class="autosave">💾 আপনি form টা fill করা শুরু করলেই আপনার তথ্য <b>auto-save</b> হয়ে যাবে — মাঝপথে চলে গেলেও আমরা আপনার pre-order interest টা পেয়ে যাবো এবং যোগাযোগ করতে পারবো।</p>
-    <p id="saveState"></p>
   </form>
 
   <div class="card" id="success">
-    <div class="big">🎉</div>
+    <div class="success-icon">✓</div>
     <h2>Pre-Order Received!</h2>
     <p>ধন্যবাদ! আপনার pre-order টা আমরা পেয়ে গেছি। আমাদের team শীঘ্রই আপনার phone এ যোগাযোগ করে confirm করবে।</p>
-    <p style="margin-top:10px">যেকোনো প্রয়োজনে আমাদের Facebook Page এ inbox করুন।</p>
+    <div class="ref-pill" id="successRef"></div>
+    <div>
+      <a href="https://www.facebook.com/doorbdskincare" target="_blank" rel="noopener" class="fb-btn">
+        Facebook Page এ মেসেজ করুন ↗
+      </a>
+    </div>
   </div>
 
   <footer>
     DOOR BD Skincare and Cosmetics ·
     <a href="https://www.facebook.com/doorbdskincare" target="_blank" rel="noopener">Facebook Page</a> ·
-    <a href="https://forms.gle/9JpLzQBoSpLTt6vN7" target="_blank" rel="noopener">Google Form</a><br>
-    Email: doorbdskincare@gmail.com
+    <a href="https://forms.gle/9JpLzQBoSpLTt6vN7" target="_blank" rel="noopener">Google Form</a> ·
+    <a href="mailto:doorbdskincare@gmail.com">doorbdskincare@gmail.com</a>
   </footer>
-</div>
+</main>
 
 <script>
 (function(){
   // Google Apps Script Web App endpoint (writes every save into the "DoorBD Pre-Order Leads" Google Sheet)
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbyQMlbm4VsLm5nPgifx6NjVVUo7GrhCmWny9dEvQXGxKleOOxCF4Anwxx9FPFcl2XpMeg/exec";
   var form = document.getElementById('preorderForm');
-  var statusEl = document.getElementById('leadStatus');
-  var saveState = document.getElementById('saveState');
   var submitBtn = document.getElementById('submitBtn');
+  var formError = document.getElementById('formError');
 
   // Unique ID per visitor session, so partial + complete saves can be matched
   var leadId = sessionStorage.getItem('dbd_lead_id');
@@ -209,12 +843,40 @@
   }
   document.getElementById('leadId').value = leadId;
 
+  function showError(msg){
+    if(!msg){
+      formError.textContent = '';
+      formError.classList.remove('show');
+      return;
+    }
+    formError.textContent = msg;
+    formError.classList.add('show');
+    formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
   // Product card highlight
   document.querySelectorAll('[data-product]').forEach(function(card){
     var box = card.querySelector('input[type=checkbox]');
+    card.classList.toggle('selected', box.checked);
     box.addEventListener('change', function(){
       card.classList.toggle('selected', box.checked);
+      showError('');
       scheduleSave();
+    });
+  });
+
+  // Copy number/account helpers
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var val = btn.getAttribute('data-copy');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(val).then(function(){
+          btn.textContent = 'Copied ✓';
+          setTimeout(function(){ btn.textContent = 'Copy'; }, 1800);
+        });
+      } else {
+        btn.textContent = val;
+      }
     });
   });
 
@@ -234,14 +896,13 @@
     walletLast.required = !isBank;
   }
   document.querySelectorAll('input[name=payment_method]').forEach(function(r){
-    r.addEventListener('change', function(){ applyPaymentUI(r); scheduleSave(); });
-    if(r.checked) applyPaymentUI(r); // initialise if the browser restored a selection
+    r.addEventListener('change', function(){ applyPaymentUI(r); showError(''); scheduleSave(); });
+    if(r.checked) applyPaymentUI(r);
   });
 
   function collect(status){
     var prods = [];
     form.querySelectorAll('input[name="product[]"]:checked').forEach(function(c){ prods.push(c.value); });
-    if(form.product_other.value) prods.push('Other: ' + form.product_other.value);
     var pm = form.querySelector('input[name=payment_method]:checked');
     return {
       lead_id: leadId,
@@ -275,20 +936,18 @@
   function savePartial(){
     var name = form.full_name.value.trim();
     var phone = form.phone.value.trim();
-    if(name.length < 3 && phone.length < 5) return; // nothing useful yet
+    if(name.length < 3 && phone.length < 5) return;
     if(saving) return;
     saving = true;
     send(collect('Partial'))
       .then(function(){
         saving = false; savedOnce = true;
-        saveState.textContent = '✔ আপনার তথ্য auto-save হয়েছে';
       })
       .catch(function(){ saving = false; });
   }
-  ['full_name','phone','email','address','product_other','wallet_last_number'].forEach(function(n){
+  ['full_name','phone','email','address','wallet_last_number'].forEach(function(n){
     if(form[n]) form[n].addEventListener('input', scheduleSave);
   });
-  // Also save when the visitor leaves the page mid-form
   document.addEventListener('visibilitychange', function(){
     if(document.visibilityState === 'hidden' && !savedOnce) savePartial();
     else if(document.visibilityState === 'hidden') savePartial();
@@ -297,9 +956,11 @@
   // ---- Final submit ----
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    showError('');
     var prodsChecked = form.querySelectorAll('input[name="product[]"]:checked').length;
-    if(prodsChecked === 0 && !form.product_other.value.trim()){
-      alert('অন্তত একটা product select করুন'); return;
+    if(prodsChecked === 0){
+      showError('অন্তত একটা product select করুন।');
+      return;
     }
     submitBtn.disabled = true;
     submitBtn.textContent = '⏳ Sending...';
@@ -308,23 +969,23 @@
       send(payload).then(function(){
         form.style.display = 'none';
         var s = document.getElementById('success');
+        document.getElementById('successRef').textContent = 'Reference ID: ' + leadId;
         s.style.display = 'block';
         s.scrollIntoView({behavior:'smooth'});
       })
       .catch(function(){
         submitBtn.disabled = false;
         submitBtn.textContent = '✅ Pre-Order Confirm করুন';
-        alert('দুঃখিত, আবার চেষ্টা করুন অথবা আমাদের Facebook Page এ inbox করুন।');
+        showError('দুঃখিত, আবার চেষ্টা করুন অথবা আমাদের Facebook Page এ inbox করুন।');
       });
     };
-    // Attach the payment proof (bank receipt OR wallet transaction screenshot) as base64, then send
     var proofInput = (receipt.files && receipt.files[0]) ? receipt : walletShot;
     if(proofInput.files && proofInput.files[0]){
       var f = proofInput.files[0];
       if(f.size > 3 * 1024 * 1024){
         submitBtn.disabled = false;
         submitBtn.textContent = '✅ Pre-Order Confirm করুন';
-        alert('Receipt file টা 3 MB এর বেশি বড় — ছোট করে আবার দিন, অথবা Messenger এ পাঠিয়ে দিন।');
+        showError('Receipt file টা 3 MB এর বেশি বড় — ছোট করে আবার দিন, অথবা Messenger এ পাঠিয়ে দিন।');
         return;
       }
       var reader = new FileReader();
