@@ -92,10 +92,8 @@
     </div>
   </div>
 
-  <!-- Netlify form: partial (auto-saved) + complete submissions both land here -->
-  <form class="card" id="preorderForm" name="preorder-leads" method="POST" data-netlify="true"
-        netlify-honeypot="bot-field" enctype="multipart/form-data">
-    <input type="hidden" name="form-name" value="preorder-leads">
+  <!-- Lead form: partial (auto-saved) + complete submissions both go to the Google Sheet backend -->
+  <form class="card" id="preorderForm" name="preorder-leads">
     <input type="hidden" name="lead_id" id="leadId" value="">
     <input type="hidden" name="status" id="leadStatus" value="Partial">
     <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
@@ -186,6 +184,8 @@
 
 <script>
 (function(){
+  // Google Apps Script Web App endpoint (writes every save into the "DoorBD Pre-Order Leads" Google Sheet)
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyQMlbm4VsLm5nPgifx6NjVVUo7GrhCmWny9dEvQXGxKleOOxCF4Anwxx9FPFcl2XpMeg/exec";
   var form = document.getElementById('preorderForm');
   var statusEl = document.getElementById('leadStatus');
   var saveState = document.getElementById('saveState');
@@ -225,21 +225,30 @@
   });
 
   function collect(status){
-    var fd = new FormData();
-    fd.append('form-name','preorder-leads');
-    fd.append('lead_id', leadId);
-    fd.append('status', status);
-    fd.append('full_name', form.full_name.value || '');
-    fd.append('phone', form.phone.value || '');
-    fd.append('email', form.email.value || '');
-    fd.append('address', form.address.value || '');
     var prods = [];
     form.querySelectorAll('input[name="product[]"]:checked').forEach(function(c){ prods.push(c.value); });
     if(form.product_other.value) prods.push('Other: ' + form.product_other.value);
-    fd.append('products', prods.join(', '));
     var pm = form.querySelector('input[name=payment_method]:checked');
-    fd.append('payment_method', pm ? pm.value : '');
-    return fd;
+    return {
+      lead_id: leadId,
+      status: status,
+      full_name: form.full_name.value || '',
+      phone: form.phone.value || '',
+      email: form.email.value || '',
+      address: form.address.value || '',
+      products: prods.join(', '),
+      payment_method: pm ? pm.value : '',
+      page_url: location.href
+    };
+  }
+
+  function send(payload){
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
   }
 
   // ---- Partial lead capture: auto-save while typing (no submit needed) ----
@@ -254,7 +263,7 @@
     if(name.length < 3 && phone.length < 5) return; // nothing useful yet
     if(saving) return;
     saving = true;
-    fetch('/', { method:'POST', body: collect('Partial') })
+    send(collect('Partial'))
       .then(function(){
         saving = false; savedOnce = true;
         saveState.textContent = '✔ আপনার তথ্য auto-save হয়েছে';
@@ -279,10 +288,9 @@
     }
     submitBtn.disabled = true;
     submitBtn.textContent = '⏳ Sending...';
-    var fd = collect('Complete');
-    if(receipt.files && receipt.files[0]) fd.append('receipt', receipt.files[0]);
-    fetch('/', { method:'POST', body: fd })
-      .then(function(){
+    var payload = collect('Complete');
+    var finish = function(){
+      send(payload).then(function(){
         form.style.display = 'none';
         var s = document.getElementById('success');
         s.style.display = 'block';
@@ -293,6 +301,28 @@
         submitBtn.textContent = '✅ Pre-Order Confirm করুন';
         alert('দুঃখিত, আবার চেষ্টা করুন অথবা আমাদের Facebook Page এ inbox করুন।');
       });
+    };
+    // Attach the bank receipt (if chosen) as base64, then send
+    if(receipt.files && receipt.files[0]){
+      var f = receipt.files[0];
+      if(f.size > 3 * 1024 * 1024){
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✅ Pre-Order Confirm করুন';
+        alert('Receipt file টা 3 MB এর বেশি বড় — ছোট করে আবার দিন, অথবা Messenger এ পাঠিয়ে দিন।');
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function(){
+        payload.receipt_name = f.name;
+        payload.receipt_type = f.type || 'application/octet-stream';
+        payload.receipt_data = String(reader.result).split(',')[1];
+        finish();
+      };
+      reader.onerror = function(){ finish(); };
+      reader.readAsDataURL(f);
+    } else {
+      finish();
+    }
   });
 })();
 </script>
