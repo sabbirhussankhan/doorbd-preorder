@@ -657,6 +657,10 @@
       transition-duration: 0.01ms !important;
     }
   }
+
+  .bn { font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif !important; line-height: 1.7 !important; }
+
+  #success, #success * { font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif !important; }
 </style>
 </head>
 <body>
@@ -748,7 +752,7 @@
       <span class="step-num">3</span>
       <h2>Payment Method <span style="color:var(--rose)">*</span></h2>
     </div>
-    <p class="note" style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55">
+    <p class="note bn" style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55">
       💡 <b>ছোট্ট নোট:</b> Pre-order confirm করতে <b>৳500 advance</b> payment করুন। এই ৳500 থেকে courier charge ও product এর মূল্যের অংশ কেটে নেওয়া হবে — বাকি টাকা delivery এর সময় পরিশোধ করবেন।
     </p>
     <div class="radio-row">
@@ -989,7 +993,7 @@
     var rows = '';
     prods.forEach(function(x){ rows += '<div>• ' + escH(x) + '</div>'; });
     var html =
-      '<div style="border:1.5px solid #e5e7eb;border-radius:14px;overflow:hidden;margin-top:14px;text-align:left">' +
+      '<div class="bn" style="border:1.5px solid #e5e7eb;border-radius:14px;overflow:hidden;margin-top:14px;text-align:left">' +
         '<div style="background:linear-gradient(135deg,#2a0a2e,#4a1042);color:#fff;padding:14px 16px">' +
           '<div style="font-size:19px;font-weight:800">DOOR <span style="color:#ff5c8a">BD</span> <span style="float:right;background:#ff5c8a;font-size:10px;padding:4px 8px;border-radius:999px">PRE-ORDER</span></div>' +
           '<div style="font-size:11px;opacity:.85">Skincare and Cosmetics · Pre-Order Receipt</div>' +
@@ -1075,7 +1079,7 @@
     y = noteY + noteLines.length * 31 + 22 + 44;
     s += '<text x="' + (W/2) + '" y="' + y + '" font-size="23" fill="#6b7280" text-anchor="middle">ধন্যবাদ! 💗 DOOR BD Skincare and Cosmetics</text>';
     s += '<text x="' + (W/2) + '" y="' + (y + 32) + '" font-size="22" fill="#6b7280" text-anchor="middle">facebook.com/doorbdskincare</text>';
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" font-family="sans-serif">' + s + '</svg>';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" font-family="Hind Siliguri, Noto Sans Bengali, sans-serif">' + s + '</svg>';
     var url = URL.createObjectURL(new Blob([svg], {type:'image/svg+xml;charset=utf-8'}));
     var img = new Image();
     img.onload = function(){
