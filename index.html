@@ -744,13 +744,13 @@
       </div>
     </div>
 
-    <div class="step-head" style="justify-content:space-between;flex-wrap:wrap">
-      <div style="display:flex;align-items:center;gap:8px">
-        <span class="step-num">3</span>
-        <h2>Payment Method <span style="color:var(--rose)">*</span></h2>
-      </div>
-      <span style="background:var(--gold-soft);border:1px solid var(--gold-line);color:#705008;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px">Pre-Order Advance: ৳500</span>
+    <div class="step-head">
+      <span class="step-num">3</span>
+      <h2>Payment Method <span style="color:var(--rose)">*</span></h2>
     </div>
+    <p class="note" style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55">
+      💡 <b>ছোট্ট নোট:</b> Pre-order confirm করতে <b>৳500 advance</b> payment করুন। এই ৳500 থেকে courier charge ও product এর মূল্যের অংশ কেটে নেওয়া হবে — বাকি টাকা delivery এর সময় পরিশোধ করবেন।
+    </p>
     <div class="radio-row">
       <label class="radio-box">
         <input type="radio" name="payment_method" value="Mobile Wallet (bKash/Nagad)" required>
@@ -764,11 +764,11 @@
     <p class="note">Note: Cash on Delivery is not available for pre-order items.</p>
 
     <div class="pay-details" id="bankDetails">
-      <h4>🏦 Bank Transfer Details (Amount: ৳500)</h4>
+      <h4>🏦 Bank Transfer Details</h4>
       <div class="wallet-box">
         <div>
           <div class="wallet-num">1078700580001</div>
-          <div class="wallet-meta">BRAC Bank PLC · SABBIR HUSSAN KHAN · <b>৳500</b></div>
+          <div class="wallet-meta">BRAC Bank PLC · SABBIR HUSSAN KHAN</div>
         </div>
         <button type="button" class="copy-btn" data-copy="1078700580001">Copy</button>
       </div>
@@ -785,11 +785,11 @@
     </div>
 
     <div class="pay-details" id="walletDetails">
-      <h4>📱 Mobile Wallet Payment (Amount: ৳500)</h4>
+      <h4>📱 Mobile Wallet Payment</h4>
       <div class="wallet-box">
         <div>
           <div class="wallet-num">01712516713</div>
-          <div class="wallet-meta">Send Money <b>৳500</b> · bKash / Nagad / Upay / Rocket (Personal)</div>
+          <div class="wallet-meta">Send Money · bKash / Nagad / Upay / Rocket (Personal)</div>
         </div>
         <button type="button" class="copy-btn" data-copy="01712516713">Copy</button>
       </div>
@@ -815,6 +815,7 @@
     <h2>Pre-Order Received!</h2>
     <p>ধন্যবাদ! আপনার pre-order টা আমরা পেয়ে গেছি। আমাদের team শীঘ্রই আপনার phone এ যোগাযোগ করে confirm করবে।</p>
     <div class="ref-pill" id="successRef"></div>
+    <div id="receiptCard"></div>
     <div>
       <a href="https://www.facebook.com/doorbdskincare" target="_blank" rel="noopener" class="fb-btn">
         Facebook Page এ মেসেজ করুন ↗
@@ -956,6 +957,144 @@
     else if(document.visibilityState === 'hidden') savePartial();
   });
 
+
+  // ---- Pre-order receipt (shown on success + downloadable PNG) ----
+  function escH(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function escX(s){ return escH(s); }
+  function fmtDate(d){
+    return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) + ', ' +
+           d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true});
+  }
+  function wrapT(t, n){
+    var words = String(t||'').split(' '), lines = [], cur = '';
+    words.forEach(function(w){
+      if((cur + ' ' + w).trim().length > n){ if(cur) lines.push(cur); cur = w; }
+      else cur = (cur ? cur + ' ' : '') + w;
+    });
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  }
+  function buildReceipt(p){
+    var isBank = p.payment_method && p.payment_method.indexOf('Bank') === 0;
+    var paidTo = isBank ? 'BRAC Bank PLC · 1078700580001' : '01712516713 (Personal)';
+    var subLine = isBank
+      ? (p.receipt_name ? 'Receipt: Uploaded ✓' : '')
+      : (p.wallet_last_number ? 'Last Number: ' + p.wallet_last_number : '');
+    var prods = p.products ? p.products.split(', ') : [];
+    var data = {
+      id: leadId, date: fmtDate(new Date()), name: p.full_name, phone: p.phone,
+      address: p.address, prods: prods, methodFull: p.payment_method || '',
+      paidTo: paidTo, subLine: subLine
+    };
+    var rows = '';
+    prods.forEach(function(x){ rows += '<div>• ' + escH(x) + '</div>'; });
+    var html =
+      '<div style="border:1.5px solid #e5e7eb;border-radius:14px;overflow:hidden;margin-top:14px;text-align:left">' +
+        '<div style="background:linear-gradient(135deg,#2a0a2e,#4a1042);color:#fff;padding:14px 16px">' +
+          '<div style="font-size:19px;font-weight:800">DOOR <span style="color:#ff5c8a">BD</span> <span style="float:right;background:#ff5c8a;font-size:10px;padding:4px 8px;border-radius:999px">PRE-ORDER</span></div>' +
+          '<div style="font-size:11px;opacity:.85">Skincare and Cosmetics · Pre-Order Receipt</div>' +
+        '</div>' +
+        '<div style="padding:14px 16px;font-size:13.5px;line-height:1.55">' +
+          '<div style="display:flex;justify-content:space-between;border-bottom:1.5px dashed #d1d5db;padding-bottom:8px;margin-bottom:8px">' +
+            '<span><span style="color:#6b7280;font-size:11px">Pre-Order ID</span><br><b>' + escH(data.id) + '</b></span>' +
+            '<span style="text-align:right"><span style="color:#6b7280;font-size:11px">Date</span><br><b>' + escH(data.date) + '</b></span>' +
+          '</div>' +
+          '<div style="border-bottom:1.5px dashed #d1d5db;padding-bottom:8px;margin-bottom:8px"><b>Customer</b><br>' +
+            escH(data.name) + '<br>📱 ' + escH(data.phone) + '<br>📍 ' + escH(data.address) + '</div>' +
+          '<div style="border-bottom:1.5px dashed #d1d5db;padding-bottom:8px;margin-bottom:8px"><b>Pre-Order Products</b>' + rows + '</div>' +
+          '<table style="width:100%;border-collapse:collapse;font-size:13.5px">' +
+            '<tr><td style="padding:3px 0">Payment Method</td><td style="text-align:right"><b>' + escH(data.methodFull) + '</b></td></tr>' +
+            '<tr><td style="padding:3px 0">Paid To</td><td style="text-align:right">' + escH(paidTo) + '</td></tr>' +
+            (subLine ? '<tr><td colspan="2" style="font-size:12px;color:#6b7280">' + escH(subLine) + '</td></tr>' : '') +
+            '<tr><td style="padding:7px 0 3px;border-top:1.5px solid #e5e7eb"><b>Advance Paid</b></td><td style="text-align:right;border-top:1.5px solid #e5e7eb;color:#246b3b"><b>৳500</b></td></tr>' +
+            '<tr><td style="padding:3px 0"><b>Status</b></td><td style="text-align:right"><b style="color:#b45309">Team verify করে confirm করবে</b></td></tr>' +
+            '<tr><td colspan="2" style="font-size:12px;color:#6b7280">এই ৳500 থেকে courier charge ও product এর মূল্যের অংশ কেটে নেওয়া হবে — বাকি টাকা delivery এর সময় পরিশোধ করবেন।</td></tr>' +
+          '</table>' +
+          '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:12px;margin-top:10px">Pre-order item এ Cash on Delivery হয় না। Product হাতে এলে আমাদের team delivery এর সময় জানিয়ে দেবে।</div>' +
+          '<div style="text-align:center;margin-top:10px;font-size:12px;color:#6b7280">ধন্যবাদ! 💗 <b style="color:#c2185b">DOOR BD Skincare and Cosmetics</b><br>facebook.com/doorbdskincare</div>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" id="receiptBtn" class="submit" style="margin-top:12px">📥 Download Receipt (PNG)</button>';
+    document.getElementById('receiptCard').innerHTML = html;
+    document.getElementById('receiptBtn').addEventListener('click', function(){ downloadReceiptPNG(data); });
+  }
+  function downloadReceiptPNG(d){
+    var W = 840, x = 44, rx = W - 44;
+    var body = [];
+    function B(text, opt){ opt=opt||{}; body.push({t:text, size:opt.size||27, b:!!opt.b, color:opt.color||'#1f2430', x:opt.x||x, anchor:opt.anchor||'start', gap:opt.gap||38}); }
+    function BD(gap){ body.push({dash:true, gap:gap||26}); }
+    body.push({row:[['Pre-Order ID',21,'#6b7280',x,'start',false],['Date',21,'#6b7280',rx,'end',false]], gap:28});
+    body.push({row:[[d.id,27,'#1f2430',x,'start',true],[d.date,27,'#1f2430',rx,'end',true]], gap:40});
+    BD(10);
+    B('Customer', {b:true, gap:36});
+    B(d.name, {gap:34});
+    B('📱 ' + d.phone, {gap:34});
+    wrapT('📍 ' + d.address, 40).forEach(function(l){ B(l, {gap:34}); });
+    BD(16);
+    B('Pre-Order Products', {b:true, gap:36});
+    d.prods.forEach(function(pr){ wrapT('• ' + pr, 42).forEach(function(l){ B(l, {gap:34}); }); });
+    BD(16);
+    body.push({row:[['Payment Method',27,'#1f2430',x,'start',false],[d.methodFull,26,'#1f2430',rx,'end',true]], gap:38});
+    body.push({row:[['Paid To',27,'#1f2430',x,'start',false],[d.paidTo,25,'#1f2430',rx,'end',false]], gap:38});
+    if(d.subLine) B(d.subLine, {size:23, color:'#6b7280', gap:32});
+    body.push({line:true, gap:14});
+    body.push({row:[['Advance Paid',27,'#1f2430',x,'start',true],['৳500',27,'#246b3b',rx,'end',true]], gap:40});
+    body.push({row:[['Status',27,'#1f2430',x,'start',true],['Team verify করে confirm করবে',25,'#b45309',rx,'end',true]], gap:38});
+    wrapT('এই ৳500 থেকে courier charge ও product এর মূল্যের অংশ কেটে নেওয়া হবে — বাকি টাকা delivery এর সময় পরিশোধ করবেন।', 44)
+      .forEach(function(l){ B(l, {size:23, color:'#6b7280', gap:31}); });
+    var bodyH = 30; body.forEach(function(it){ bodyH += it.gap; });
+    var noteLines = wrapT('Pre-order item এ Cash on Delivery হয় না। Product হাতে এলে আমাদের team delivery এর সময় জানিয়ে দেবে।', 46);
+    var H = 150 + bodyH + 26 + noteLines.length * 31 + 26 + 90;
+    var y = 0, s = '';
+    s += '<rect width="' + W + '" height="' + H + '" fill="#ffffff"/>';
+    s += '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a0a2e"/><stop offset="1" stop-color="#4a1042"/></linearGradient></defs>';
+    s += '<rect width="' + W + '" height="130" fill="url(#g)"/>';
+    s += '<text x="' + x + '" y="62" font-size="42" font-weight="800" fill="#ffffff">DOOR <tspan fill="#ff5c8a">BD</tspan></text>';
+    s += '<text x="' + x + '" y="100" font-size="22" fill="#ffffff" opacity="0.85">Skincare and Cosmetics · Pre-Order Receipt</text>';
+    s += '<rect x="' + (rx - 150) + '" y="34" width="150" height="40" rx="20" fill="#ff5c8a"/>';
+    s += '<text x="' + (rx - 75) + '" y="62" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">PRE-ORDER</text>';
+    y = 130 + 26;
+    body.forEach(function(it){
+      y += it.gap;
+      if(it.dash){ s += '<line x1="' + x + '" y1="' + (y - 12) + '" x2="' + rx + '" y2="' + (y - 12) + '" stroke="#d1d5db" stroke-width="2" stroke-dasharray="7 6"/>'; }
+      else if(it.line){ s += '<line x1="' + x + '" y1="' + (y - 14) + '" x2="' + rx + '" y2="' + (y - 14) + '" stroke="#e5e7eb" stroke-width="2"/>'; }
+      else if(it.row){
+        it.row.forEach(function(c){
+          s += '<text x="' + c[3] + '" y="' + y + '" font-size="' + c[1] + '" fill="' + c[2] + '" text-anchor="' + c[4] + '"' + (c[5] ? ' font-weight="700"' : '') + '>' + escX(c[0]) + '</text>';
+        });
+      } else {
+        s += '<text x="' + it.x + '" y="' + y + '" font-size="' + it.size + '" fill="' + it.color + '" text-anchor="' + it.anchor + '"' + (it.b ? ' font-weight="700"' : '') + '>' + escX(it.t) + '</text>';
+      }
+    });
+    y += 22;
+    var noteY = y;
+    s += '<rect x="' + x + '" y="' + noteY + '" width="' + (W - 88) + '" height="' + (noteLines.length * 31 + 22) + '" rx="14" fill="#fffbeb" stroke="#fde68a"/>';
+    noteLines.forEach(function(l, i){
+      s += '<text x="' + (x + 16) + '" y="' + (noteY + 36 + i * 31) + '" font-size="23" fill="#1f2430">' + escX(l) + '</text>';
+    });
+    y = noteY + noteLines.length * 31 + 22 + 44;
+    s += '<text x="' + (W/2) + '" y="' + y + '" font-size="23" fill="#6b7280" text-anchor="middle">ধন্যবাদ! 💗 DOOR BD Skincare and Cosmetics</text>';
+    s += '<text x="' + (W/2) + '" y="' + (y + 32) + '" font-size="22" fill="#6b7280" text-anchor="middle">facebook.com/doorbdskincare</text>';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" font-family="sans-serif">' + s + '</svg>';
+    var url = URL.createObjectURL(new Blob([svg], {type:'image/svg+xml;charset=utf-8'}));
+    var img = new Image();
+    img.onload = function(){
+      var c = document.createElement('canvas');
+      c.width = W * 2; c.height = H * 2;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function(blob){
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'DOOR-BD-PreOrder-Receipt-' + d.id + '.png';
+        document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    img.src = url;
+  }
+
   // ---- Final submit ----
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -973,6 +1112,7 @@
         form.style.display = 'none';
         var s = document.getElementById('success');
         document.getElementById('successRef').textContent = 'Reference ID: ' + leadId;
+        buildReceipt(payload);
         s.style.display = 'block';
         s.scrollIntoView({behavior:'smooth'});
       })
