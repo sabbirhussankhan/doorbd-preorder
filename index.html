@@ -753,7 +753,7 @@
       <h2>Payment Method <span style="color:var(--rose)">*</span></h2>
     </div>
     <p class="note bn" style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55">
-      💡 <b>ছোট্ট নোট:</b> Pre-order confirm করতে <b>৳500 advance</b> payment করুন। এই ৳500 থেকে courier charge ও product এর মূল্যের অংশ কেটে নেওয়া হবে — বাকি টাকা delivery এর সময় পরিশোধ করবেন।
+      💡 <b>ছোট্ট নোট:</b> Pre-order confirm করতে <b>৳500 advance</b> payment করুন। <a href="#" id="noteToggle" style="color:#c2185b;font-weight:700;text-decoration:none">বিস্তারিত ▾</a><span id="noteMore" style="display:none"> এই ৳500 থেকে courier charge ও product এর মূল্যের অংশ কেটে নেওয়া হবে — বাকি টাকা delivery এর সময় পরিশোধ করবেন।</span>
     </p>
     <div class="radio-row">
       <label class="radio-box">
@@ -1029,12 +1029,12 @@
     function BD(gap){ body.push({dash:true, gap:gap||26}); }
     body.push({row:[['Pre-Order ID',21,'#6b7280',x,'start',false],['Date',21,'#6b7280',rx,'end',false]], gap:28});
     body.push({row:[[d.id,27,'#1f2430',x,'start',true],[d.date,27,'#1f2430',rx,'end',true]], gap:40});
-    BD(10);
+    BD(22);
     B('Customer', {b:true, gap:36});
     B(d.name, {gap:34});
     B('📱 ' + d.phone, {gap:34});
     wrapT('📍 ' + d.address, 40).forEach(function(l){ B(l, {gap:34}); });
-    BD(16);
+    BD(26);
     B('Pre-Order Products', {b:true, gap:36});
     d.prods.forEach(function(pr){ wrapT('• ' + pr, 42).forEach(function(l){ B(l, {gap:34}); }); });
     BD(16);
@@ -1046,9 +1046,9 @@
     body.push({row:[['Status',27,'#1f2430',x,'start',true],['Team verify করে confirm করবে',25,'#b45309',rx,'end',true]], gap:38});
     wrapT('এই ৳500 থেকে courier charge ও product এর মূল্যের অংশ কেটে নেওয়া হবে — বাকি টাকা delivery এর সময় পরিশোধ করবেন।', 44)
       .forEach(function(l){ B(l, {size:23, color:'#6b7280', gap:31}); });
-    var bodyH = 30; body.forEach(function(it){ bodyH += it.gap; });
+    var bodyH = 30; body.forEach(function(it){ bodyH += Math.round(it.gap * 1.35); });
     var noteLines = wrapT('Pre-order item এ Cash on Delivery হয় না। Product হাতে এলে আমাদের team delivery এর সময় জানিয়ে দেবে।', 46);
-    var H = 150 + bodyH + 26 + noteLines.length * 31 + 26 + 90;
+    var H = 150 + bodyH + 26 + noteLines.length * 42 + 26 + 96;
     var y = 0, s = '';
     s += '<rect width="' + W + '" height="' + H + '" fill="#ffffff"/>';
     s += '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a0a2e"/><stop offset="1" stop-color="#4a1042"/></linearGradient></defs>';
@@ -1059,7 +1059,7 @@
     s += '<text x="' + (rx - 75) + '" y="62" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">PRE-ORDER</text>';
     y = 130 + 26;
     body.forEach(function(it){
-      y += it.gap;
+      y += Math.round(it.gap * 1.35);
       if(it.dash){ s += '<line x1="' + x + '" y1="' + (y - 12) + '" x2="' + rx + '" y2="' + (y - 12) + '" stroke="#d1d5db" stroke-width="2" stroke-dasharray="7 6"/>'; }
       else if(it.line){ s += '<line x1="' + x + '" y1="' + (y - 14) + '" x2="' + rx + '" y2="' + (y - 14) + '" stroke="#e5e7eb" stroke-width="2"/>'; }
       else if(it.row){
@@ -1072,11 +1072,11 @@
     });
     y += 22;
     var noteY = y;
-    s += '<rect x="' + x + '" y="' + noteY + '" width="' + (W - 88) + '" height="' + (noteLines.length * 31 + 22) + '" rx="14" fill="#fffbeb" stroke="#fde68a"/>';
+    s += '<rect x="' + x + '" y="' + noteY + '" width="' + (W - 88) + '" height="' + (noteLines.length * 42 + 24) + '" rx="14" fill="#fffbeb" stroke="#fde68a"/>';
     noteLines.forEach(function(l, i){
-      s += '<text x="' + (x + 16) + '" y="' + (noteY + 36 + i * 31) + '" font-size="23" fill="#1f2430">' + escX(l) + '</text>';
+      s += '<text x="' + (x + 16) + '" y="' + (noteY + 46 + i * 42) + '" font-size="23" fill="#1f2430">' + escX(l) + '</text>';
     });
-    y = noteY + noteLines.length * 31 + 22 + 44;
+    y = noteY + noteLines.length * 42 + 24 + 48;
     s += '<text x="' + (W/2) + '" y="' + y + '" font-size="23" fill="#6b7280" text-anchor="middle">ধন্যবাদ! 💗 DOOR BD Skincare and Cosmetics</text>';
     s += '<text x="' + (W/2) + '" y="' + (y + 32) + '" font-size="22" fill="#6b7280" text-anchor="middle">facebook.com/doorbdskincare</text>';
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" font-family="Hind Siliguri, Noto Sans Bengali, sans-serif">' + s + '</svg>';
@@ -1148,6 +1148,17 @@
       finish();
     }
   });
+
+  var noteToggle = document.getElementById('noteToggle');
+  if(noteToggle){
+    noteToggle.addEventListener('click', function(e){
+      e.preventDefault();
+      var m = document.getElementById('noteMore');
+      var open = m.style.display !== 'none';
+      m.style.display = open ? 'none' : 'inline';
+      noteToggle.textContent = open ? 'বিস্তারিত ▾' : 'কম দেখুন ▴';
+    });
+  }
 })();
 </script>
 </body>
